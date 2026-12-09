@@ -1,0 +1,8 @@
+flowchart LR
+  U[Client / recursive resolver] -->|DNS query: UDP/TCP 53| R[Recursive resolver]
+  R -->|delegation lookup| G[GoDaddy registry/registrar delegation]
+  G --> NS1[ns1.hasan.com<br/>Primary authoritative DNS<br/>203.0.113.10 TEST-NET]
+  G --> NS2[ns2.hasan.com<br/>Secondary authoritative DNS<br/>198.51.100.20 TEST-NET]
+  NS1 -. NOTIFY + TSIG protected AXFR/IXFR .-> NS2
+  NS1 --> Z[(hasan.com zone)]
+  NS2 --> Z2[(transferred zone copy)]

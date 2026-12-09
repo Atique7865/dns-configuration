@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant A as Primary ns1.hasan.com
+  participant B as Secondary ns2.hasan.com
+  Note over A,B: Documentation TEST-NET IPs only; replace before production
+  A->>A: Edit zone and increment SOA serial
+  A->>B: NOTIFY (UDP/TCP 53; TSIG when configured)
+  B->>A: SOA query / serial comparison
+  A-->>B: Current SOA serial
+  B->>A: IXFR request (or AXFR fallback), TSIG HMAC-SHA256
+  A-->>B: Authorized zone transfer over TCP 53
+  B->>B: Store transferred zone under /var/named/slaves/
+  B-->>A: Transfer complete; serve authoritative data

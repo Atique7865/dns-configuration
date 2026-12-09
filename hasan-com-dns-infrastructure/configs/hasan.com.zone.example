@@ -1,0 +1,19 @@
+$TTL 3600
+@   IN SOA ns1.hasan.com. hostmaster.hasan.com. (
+        2026120901 ; serial YYYYMMDDnn; increment on each zone change
+        3600       ; refresh: Secondary checks Primary after 1 hour
+        900        ; retry: retry a failed check after 15 minutes
+        1209600    ; expire: stop serving after 14 days without refresh
+        300        ; negative caching TTL
+)
+
+    IN NS  ns1.hasan.com.
+    IN NS  ns2.hasan.com.
+
+; TEST-NET documentation addresses only; never use for production service.
+ns1 IN A   203.0.113.10
+ns2 IN A   198.51.100.20
+@   IN A   192.0.2.80       ; TEST-NET web example; replace or remove
+; Optional mail example; replace with real mail host/IP or remove.
+@   IN MX 10 mail.hasan.com.
+mail IN A  192.0.2.25      ; TEST-NET example only

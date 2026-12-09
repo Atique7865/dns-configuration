@@ -1,0 +1,24 @@
+# Credentials and private cryptographic material
+*.key
+*.private
+*.pem
+*.p12
+*.pfx
+*.secret
+*tsig*
+!configs/*.example
+
+# Generated reports, logs, and temporary artifacts
+reports/
+*.report
+*.log
+*.tmp
+*.swp
+
+# Backups and editor/OS metadata
+*.bak
+*.backup
+*.old
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+// Example fragment for RHEL 9 BIND. Review installed version with named -V.
+// Merge into /etc/named.conf; do not blindly replace vendor configuration.
+include "/etc/named/hasan-transfer.key"; // privately create on both servers; never commit
+
+options {
+    directory "/var/named";
+    listen-on port 53 { any; };       // restrict to actual service IP if desired
+    listen-on-v6 port 53 { any; };
+    recursion no;
+    allow-query { any; };
+    allow-recursion { none; };
+    allow-transfer { none; };         // default deny; zone grants only TSIG identity
+    dnssec-validation auto;
+};
+
+zone "hasan.com" IN {
+    type master;                      // primary is an accepted synonym on current BIND
+    file "hasan.com.zone";           // /var/named/hasan.com.zone
+    allow-query { any; };
+    allow-transfer { key hasan-transfer; };
+    also-notify { 198.51.100.20 key hasan-transfer; }; // TEST-NET; replace for production
+    notify yes;
+};
